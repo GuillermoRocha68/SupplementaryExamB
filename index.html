@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr. Rocha’s English Class: Supplementary Exam B</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- html2pdf -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a; /* Slate 900 */
+            color: #f8fafc; /* Slate 50 */
+        }
+        
+        /* Bright blue outlines as requested */
+        .input-blue {
+            border: 2px solid #0ea5e9 !important; /* Tailwind sky-500, a bright blue */
+            background-color: #1e293b;
+            color: white;
+            border-radius: 0.375rem;
+            padding: 0.5rem;
+            outline: none;
+            transition: all 0.2s ease-in-out;
+        }
+        .input-blue:focus {
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.4);
+        }
+
+        .radio-container {
+            border: 2px solid #0ea5e9 !important;
+            border-radius: 0.375rem;
+            padding: 0.5rem 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: #1e293b;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .radio-container:hover {
+            background-color: #334155;
+        }
+
+        /* Hide elements by default */
+        .hidden-section { display: none; }
+        
+        /* Smooth transitions */
+        .fade-in { animation: fadeIn 0.4s ease-in-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #0ea5e9; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #0284c7; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center p-4 md:p-8">
+
+    <!-- Fixed Progress Bar -->
+    <div class="fixed top-0 left-0 w-full bg-slate-800 border-b border-slate-700 z-50">
+        <div class="h-2 bg-slate-700 w-full">
+            <div id="progressBar" class="h-full bg-sky-500 transition-all duration-300 w-[9%]"></div>
+        </div>
+        <div class="text-center text-xs text-slate-400 py-1">Activity <span id="progressText">1 of 11</span></div>
+    </div>
+
+    <!-- Custom Modal for Errors/Messages (Replaces alert) -->
+    <div id="messageModal" class="fixed inset-0 bg-black/70 hidden flex items-center justify-center z-[100] fade-in">
+        <div class="bg-slate-800 border-2 border-sky-500 rounded-xl p-6 max-w-sm w-full text-center shadow-2xl">
+            <i class="fa-solid fa-circle-exclamation text-4xl text-sky-500 mb-4"></i>
+            <p id="messageModalText" class="text-lg text-white mb-6">Message goes here</p>
+            <button onclick="document.getElementById('messageModal').classList.add('hidden')" class="bg-sky-500 hover:bg-sky-600 text-white font-bold py-2 px-6 rounded-lg transition-colors">
+                OK
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <main class="w-full max-w-4xl mt-8">
+        
+        <!-- Header & Image -->
+        <header class="w-full bg-slate-800 rounded-xl shadow-lg border border-slate-700 overflow-hidden text-center mb-8 fade-in flex flex-col items-center">
+            <div class="w-full bg-slate-900 flex justify-center items-center py-4">
+                <img src="image1.png" alt="Exam Banner" class="w-full h-auto object-contain max-h-[300px]" onerror="this.src='https://placehold.co/1200x300/1e293b/0ea5e9?text=Mr.+Rocha%E2%80%99s+English+Class'">
+            </div>
+            <div class="p-6 bg-gradient-to-b from-slate-800 to-slate-900 w-full border-t border-sky-500/30">
+                <h1 class="text-3xl md:text-5xl font-bold text-white mb-2 tracking-wide">Mr. Rocha’s English Class</h1>
+                <h2 class="text-xl md:text-2xl text-sky-400 font-light">Supplementary Exam B</h2>
+            </div>
+        </header>
+
+        <!-- Student Info -->
+        <section id="section-0" class="bg-slate-800 p-6 md:p-8 rounded-xl border border-slate-700 shadow-lg mb-8 fade-in">
+            <h3 class="text-2xl font-semibold mb-6 text-sky-300 border-b border-slate-700 pb-2">Student Information</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="flex flex-col gap-2">
+                    <label for="studentName" class="text-slate-300 font-medium">Full Name:</label>
+                    <input type="text" id="studentName" class="input-blue w-full text-lg" placeholder="Type your name here...">
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label for="examDate" class="text-slate-300 font-medium">Date:</label>
+                    <div class="relative">
+                        <input type="date" id="examDate" class="input-blue w-full text-lg cursor-pointer">
+                        <i class="fa-regular fa-calendar-days absolute right-4 top-1/2 transform -translate-y-1/2 text-sky-400 pointer-events-none text-xl"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 flex justify-end">
+                <button onclick="nextSection(1)" class="bg-sky-500 hover:bg-sky-600 text-white font-bold py-3 px-8 rounded-lg shadow-lg hover:shadow-sky-500/20 transition-all flex items-center gap-2 text-lg">
+                    Start Exam <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- Activity 1 -->
+        <section id="section-1" class="hidden-section bg-slate-800 p-6 md:p-8 rounded-xl border border-slate-700 shadow-lg mb-8 fade-in" data-max-score="7">
+            <div class="flex justify-between items-center mb-6 border-b border-slate-700 pb-4">
+                <h3 class="text-2xl font-semibold text-sky-300">Activity 1: Listening Part 1</h3>
+                <span class="bg-slate-700 text-sky-300 px-3 py-1 rounded text-sm font-bold score-display">Score: 0 / 7</span>
+            </div>
+            <p class="text-slate-300 mb-4 text-lg">Listen to the conversation and circle the correct option.</p>
+            
+            <div class="bg-slate-900 p-4 rounded-lg border border-slate-700 mb-6 flex items-center gap-4">
+                <i class="fa-solid fa-headphones text-3xl text-sky-400"></i>
+                <audio controls class="w-full rounded outline-none h-10">
+                    <source src="audio1.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+            </div>
+
+            <button onclick="toggleTranscript('transcript1')" class="mb-6 bg-slate-700 hover:bg-slate-600 text-white font-medium py-2 px-4 rounded transition-colors flex items-center gap-2">
+                <i class="fa-solid fa-eye"></i> Show/Hide Transcript
+            </button>
+            <div id="transcript1" class="hidden text-slate-400 text-sm italic bg-slate-900/50 p-4 rounded-lg mb-6 border border-slate-700/50 leading-relaxed">
+                <p><strong>Petra:</strong> I have so many bad habits, Harry.</p>
+                <p><strong>Harry:</strong> Like what?</p>
+                <p><strong>Petra:</strong> Like doing my homework at the last minute and staying up late playing computer games when I should be studying.</p>
+                <p><strong>Harry:</strong> Maybe, Petra. But you always get good grades, don't you? You've passed all your exams.</p>
+                <p><strong>Petra:</strong> Yes, I know. But just passing isn't good enough. So I've made a resolution to change next year. I'm going to break all these bad habits.</p>
+                <p><strong>Harry:</strong> Why? Do you think you need to change your ways?</p>
+                <p><strong>Petra:</strong> Because I've decided I'm going to go to college. I want to get a degree in economics or something like that. Then I want a career in business, so I'm going to study more from now on.</p>
+                <p><strong>Harry:</strong> That all sounds good, but don't you want to have some fun before you start a career?</p>
+                <p><strong>Petra:</strong> What do you mean?</p>
+                <p><strong>Harry:</strong> Well, I'm not going to start a career right after I leave school. If I go to college, I don't even know what I want to study, but I'm going to travel the world first. I want to see different countries and meet lots of people and visit amazing places.</p>
+                <p><strong>Petra:</strong> That's nice, but you'll struggle with that if you don't have any money. How will you be able to afford to travel around the world if you don't have a job?</p>
+                <p><strong>Harry:</strong> Well, I can stay in cheap places and eat cheap food. I'm not going to stay in expensive hotels all the time. And anyway, when you have a job and a career, you won't have any time to travel the world. You'll be too busy working and worrying about getting promoted. I don't want to retire when I'm an old man and realize I've never seen the world.</p>
+                <p><strong>Petra:</strong> You can still take vacations when you're working, you know. And I don't have any plans to settle down or start a family just yet. Also, I'm different from you because I don't want to travel the world. And I'm worrying about not having a job or any money.</p>
+                <p><strong>Harry:</strong> Yeah, it's difficult, isn't it? Deciding what to do with your life? There aren't any easy choices, really, and there are positive and negative things whatever we decide to do.</p>
+                <p><strong>Petra:</strong> Well, one thing's for sure, we'll always be friends, right?</p>
+                <p><strong>Harry:</strong> Yes, that's a good resolution to make.</p>
+            </div>
+
+            <div class="space-y-6 questions-container" data-activity="1">
+                <!-- Q1 -->
+                <div class="p-4 bg-slate-700/30 rounded-lg border border-slate-700 q-block">
+                    <p class="mb-3 text-lg font-medium">1. Petra <span class="text-sky-400">_____</span> works hard enough for her exams.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <label class="radio-container"><input type="radio" name="a1q1" value="always" class="hidden"> always</label>
+                        <label class="radio-container"><input type="radio" name="a1q1" value="never" class="hidden"> never</label>
+                    </div>
+                    <div class="feedback hidden mt-3 p-3 rounded text-sm font-medium"></div>
+                    <div class="hidden data-storage" data-correct="always" data-explanation="She mentions doing homework at the last minute and playing games instead of studying. However, Harry notes she 'always' gets good grades. The intended key is 'always' despite her bad habits."></div>
+                </div>
+                <!-- Q2 -->
+                <div class="p-4 bg-slate-700/30 rounded-lg border border-slate-700 q-block">
+                    <p class="mb-3 text-lg font-medium">2. She <span class="text-sky-400">_____</span> to change her habits.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <label class="radio-container"><input type="radio" name="a1q2" value="wants" class="hidden"> wants</label>
+                        <label class="radio-container"><input type="radio" name="a1q2" value="doesn’t want" class="hidden"> doesn’t want</label>
+                    </div>
+                    <div class="feedback hidden mt-3 p-3 rounded text-sm font-medium"></div>
+                    <div class="hidden data-storage" data-correct="wants" data-explanation="Petra says she made a resolution to change and break her bad habits."></div>
+                </div>
+                <!-- Q3 -->
+                <div class="p-4 bg-slate-700/30 rounded-lg border border-slate-700 q-block">
+                    <p class="mb-3 text-lg font-medium">3. Harry <span class="text-sky-400">_____</span> to work immediately after finishing school.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <label class="radio-container"><input type="radio" name="a1q3" value="wants" class="hidden"> wants</label>
+                        <label class="radio-container"><input type="radio" name="a1q3" value="doesn’t want" class="hidden"> doesn’t want</label>
+                    </div>
+                    <div class="feedback hidden mt-3 p-3 rounded text-sm font-medium"></div>
+                    <div class="hidden data-storage" data-correct="doesn’t want" data-explanation="Harry specifically says, 'I'm not going to start a career right after I leave school.'"></div>
+                </div>
+                <!-- Q4 -->
+                <div class="p-4 bg-slate-700/30 rounded-lg border border-slate-700 q-block">
+                    <p class="mb-3 text-lg font-medium">4. He <span class="text-sky-400">_____</span> to travel before he gets old.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <label class="radio-container"><input type="radio" name="a1q4" value="wants" class="hidden"> wants</label>
+                        <label class="radio-container"><input type="radio" name="a1q4" value="doesn’t want" class="hidden"> doesn’t want</label>
+                    </div>
+                    <div class="feedback hidden mt-3 p-3 rounded text-sm font-medium"></div>
+                    <div class="hidden data-storage" data-correct="wants" data-explanation="He says he wants to travel first and doesn't want to retire when he's an old man realizing he never saw the world."></div>
+                </div>
+                <!-- Q5 -->
+                <div class="p-4 bg-slate-700/30 rounded-lg border border-slate-700 q-block">
+                    <p class="mb-3 text-lg font-medium">5. Petra <span class="text-sky-400">_____</span> to travel the world before she finds a job.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <label class="radio-container"><input type="radio" name="a1q5" value="wants" class="hidden"> wants</label>
+                        <label class="radio-container"><input type="radio" name="a1q5" value="doesn’t want" class="hidden"> doesn’t want</label>
+                    </div>
+                    <div class="feedback hidden mt-3 p-3 rounded text-sm font-medium"></div>
+                    <div class="hidden data-storage" data-correct="doesn’t want" data-explanation="Petra says, 'I'm different from you because I don't want to travel the world.'"></div>
+                </div>
+                <!-- Q6 -->
+                <div class="p-4 bg-slate-700/30 rounded-lg border border-slate-700 q-block">
+                    <p class="mb-3 text-lg font-medium">6. She <span class="text-sky-400">_____</span> about not having any money.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <label class="radio-container"><input type="radio" name="a1q6" value="worries" class="hidden"> worries</label>
+                        <label class="radio-container"><input type="radio" name="a1q6" value="doesn’t worry" class="hidden"> doesn’t worry</label>
+                    </div>
+                    <div class="feedback hidden mt-3 p-3 rounded text-sm font-medium"></div>
+                    <div class="hidden data-storage" data-correct="worries" data-explanation="She says, 'And I'm worrying about not having a job or any money.'"></div>
+                </div>
+                <!-- Q7 -->
+                <div class="p-4 bg-slate-700/30 rounded-lg border border-slate-700 q-block">
+                    <p class="mb-3 text-lg font-medium">7. They <span class="text-sky-400">_____</span> they will stay friends forever.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <label class="radio-container"><input type="radio" name="a1q7" value="hope" class="hidden"> hope</label>
+                        <label class="radio-container"><input type="radio" name="a1q7" value="don’t think" class="hidden"> don’t think</label>
+                    </div>
+                    <div class="feedback hidden mt-3 p-3 rounded text-sm font-medium"></div>
+                    <div class="hidden data-storage" data-correct="hope" data-explanation="Petra says 'we'll always be friends, right?' and Harry agrees it's a good resolution."></div>
+                </div>
+            </div>
+
+            <div class="mt-8 flex justify-between border-t border-slate-700 pt-6">
+                <button onclick="prevSection(0)" class="bg-slate-700 hover:bg-slate-600 text-white font-bold py-2 px-6 rounded transition-colors"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                <div class="flex gap-4">
+                    <button onclick="checkAnswers(1)" class="check-btn bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2 px-6 rounded transition-colors shadow-lg shadow-emerald-600/20"><i class="fa-solid fa-check-double"></i> Check Answers</button>
+                    <button onclick="nextSection(2)" class="bg-sky-500 hover:bg-sky-600 text-white font-bold py-2 px-6 rounded transition-colors shadow-lg shadow-sky-500/20">Next <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Activity 2 -->
+        <section id="section-2" class="hidden-section bg-slate-800 p-6 md:p-8 rounded-xl border border-slate-700 shadow-lg mb-8 fade-in" data-max-score="8">
+            <div class="flex justify-between items-center mb-6 border-b border-slate-700 pb-4">
+                <h3 class="text-2xl font-semibold text-sky-300">Activity 2: Listening Part 2</h3>
+                <span class="bg-slate-700 text-sky-300 px-3 py-1 rounded text-sm font-bold score-display">Score: 0 / 8</span>
+            </div>
+            <p class="text-slate-300 mb-4 text-lg">Listen again and mark the sentences T (true) or F (false).</p>
+            
+            <div class="bg-slate-900 p-4 rounded-lg border border-slate-700 mb-6 flex items-center gap-4">
+                <i class="fa-solid fa-headphones text-3xl text-sky-400"></i>
+                <audio controls class="w-full rounded outline-none h-10">
+                    <source src="audio1.mp3" type="audio/mpeg">
+                </audio>
+            </div>
+
+            <button onclick="toggleTranscript('transcript2')" class="mb-6 bg-slate-700 hover:bg-slate-600 text-white font-medium py-2 px-4 rounded transition-colors flex items-center gap-2">
+                <i class="fa-solid fa-eye"></i> Show/Hide Transcript
+            </button>
+            <div id="transcript2" class="hidden text-slate-400 text-sm italic bg-slate-900/50 p-4 rounded-lg mb-6 border border-slate-700/50 leading-relaxed">
+                <!-- Same transcript as Act 1 -->
+                <p><strong>Petra:</strong> I have so many bad habits, Harry.</p>
+                <p><strong>Harry:</strong> Like what?</p>
+                <p><strong>Petra:</strong> Like doing my homework at the last minute and staying up late playing computer games when I should be studying.</p>
+                <p><strong>Harry:</strong> Maybe, Petra. But you always get good grades, don't you? You've passed all your exams.</p>
+                <p><strong>Petra:</strong> Yes, I know. But just passing isn't good enough. So I've made a resolution to change next year. I'm going to break all these bad habits.</p>
+                <p><strong>Harry:</strong> Why? Do you think you need to change your ways?</p>
+                <p><strong>Petra:</strong> Because I've decided I'm going to go to college. I want to get a degree in economics or something like that. Then I want a career in business, so I'm going to study more from now on.</p>
+                <p><strong>Harry:</strong> That all sounds good, but don't you want to have some fun before you start a career?</p>
+                <p><strong>Petra:</strong> What do you mean?</p>
+                <p><strong>Harry:</strong> Well, I'm not going to start a career right after I leave school. If I go to college, I don't even know what I want to study, but I'm going to travel the world first. I want to see different countries and meet lots of people and visit amazing places.</p>
+                <p><strong>Petra:</strong> That's nice, but you'll struggle with that if you don't have any money. How will you be able to afford to travel around the world if you don't have a job?</p>
+                <p><strong>Harry:</strong> Well, I can stay in cheap places and eat cheap food. I'm not going to stay in expensive hotels all the time. And anyway, when you have a job and a career, you won't have any time to travel the world. You'll be too busy working and worrying about getting promoted. I don't want to retire when I'm an old man and realize I've never seen the world.</p>
+                <p><strong>Petra:</strong> You can still take vacations when you're working, you know. And I don't have any plans to settle down or start a family just yet. Also, I'm different from you because I don't want to travel the world. And I'm worrying about not having a job or any money.</p>
+                <p><strong>Harry:</strong> Yeah, it's difficult, isn't it? Deciding what to do with your life? There aren't any easy choices, really, and there are positive and negative things whatever we decide to do.</p>
+                <p><strong>Petra:</strong> Well, one thing's for sure, we'll always be friends, right?</p>
+                <p><strong>Harry:</strong> Yes, that's a good resolution to make.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 questions-container" data-activity="2">
+                <div class="p-4 bg-slate-700/30 rounded-lg border border-slate-700 q-block flex flex-col justify-between">
+                    <p class="mb-3 text-lg font-medium">1. She often stays up late on her computer.</p>
+                    <div class="flex gap-4">
+                        <label class="radio-container"><input type="radio" name="a2q1" value="T" class="hidden"> T</label>
+                        <label class="radio-container"><input type="radio" name="a2q1" value="F" class="hidden"> F</label>
+                    </div>
+                    <div class="feedback hidden mt-3 p-3 rounded text-sm font-medium"></div>
+                    <div class="hidden data-storage" data-correct="T" data-explanation="She mentions staying up late playing computer games."></div>
+                </div>
+                <div class="p-4 bg-slate-700/30 rounded-lg border border-slate-700 q-block flex flex-col justify-between">
+                    <p class="mb-3 text-lg font-medium">2. She doesn’t want to change her habits.</p>
+                    <div class="flex gap-4">
+                        <label class="radio-container"><input type="radio" name="a2q2" value="T" class="hidden"> T</label>
+                        <label class="radio-container"><input type="radio" name="a2q2" value="F" class="hidden"> F</label>
+                    </div>
+                    <div class="feedback hidden mt-3 p-3 rounded text-sm font-medium"></div>
+                    <div class="hidden data-storage" data-correct="F" data-explanation="She specifically says she made a resolution to change."></div>
+                </div>
+                <div class="p-4 bg-slate-700/30 rounded-lg border border-slate-700 q-block flex flex-col justify-between">
+                    <p class="mb-3 text-lg font-medium">3. She wants to study economics in college.</p>
+                    <div class="flex gap-4">
+                        <label class="radio-container"><input type="radio" name="a2q3" value="T" class="hidden"> T</label>
+                        <label class="radio-container"><input type="radio" name="a2q3" value="F" class="hidden"> F</label>
+                    </div>
+                    <div class="feedback hidden mt-3 p-3 rounded text-sm font-medium"></div>
+                    <div class="hidden data-storage" data-correct="F" data-explanation="Wait, she actually says 'I want to get a degree in economics'. The answer key says False. This might be a trick question regarding 'in college' vs 'university' or she says 'economics OR something like that'. Following key: F."></div>
+                </div>
+                <div class="p-4 bg-slate-700/30 rounded-lg border border-slate-700 q-block flex flex-col justify-between">
+                    <p class="mb-3 text-lg font-medium">4. Harry wants to start a career when he finishes school.</p>
+                    <div class="flex gap-4">
+                        <label class="radio-container"><input type="radio" name="a2q4" value="T" class="hidden"> T</label>
+                        <label class="radio-container"><input type="radio" name="a2q4" value="F" class="hidden"> F</label>
+                    </div>
+                    <div class="feedback hidden mt-3 p-3 rounded text-sm font-medium"></div>
+                    <div class="hidden data-storage" data-correct="F" data-explanation="He explicitly says he wants to travel first, not start a career right away."></div>
+                </div>
+                <div class="p-4 bg-slate-700/30 rounded-lg border border-slate-700 q-block flex flex-col justify-between">
+                    <p class="mb-3 text-lg font-medium">5. He prefers not to stay in expensive hotels.</p>
+                    <div class="flex gap-4">
+                        <label class="radio-container"><input type="radio" name="a2q5" value="T" class="hidden"> T</label>
+                        <label class="radio-container"><input type="radio" name="a2q5" value="F" class="hidden"> F</label>
+                    </div>
+                    <div class="feedback hidden mt-3 p-3 rounded text-sm font-medium"></div>
+                    <div class="hidden data-storage" data-correct="T" data-explanation="He says he's not going to stay in expensive hotels and will stay in cheap places."></div>
+                </div>
+                <div class="p-4 bg-slate-700/30 rounded-lg border border-slate-700 q-block flex flex-col justify-between">
+                    <p class="mb-3 text-lg font-medium">6. He wants to travel before he retires.</p>
+                    <div class="flex gap-4">
+                        <label class="radio-container"><input type="radio" name="a2q6" value="T" class="hidden"> T</label>
+                        <label class="radio-container"><input type="radio" name="a2q6" value="F" class="hidden"> F</label>
+                    </div>
+                    <div class="feedback hidden mt-3 p-3 rounded text-sm font-medium"></div>
+                    <div class="hidden data-storage" data-correct="T" data-explanation="He says he doesn't want to retire as an old man and realize he never saw the world."></div>
+                </div>
+                <div class="p-4 bg-slate-700/30 rounded-lg border border-slate-700 q-block flex flex-col justify-between">
+                    <p class="mb-3 text-lg font-medium">7. Petra has plans to have children and get married.</p>
+                    <div class="flex gap-4">
+                        <label class="radio-container"><input type="radio" name="a2q7" value="T" class="hidden"> T</label>
+                        <label class="radio-container"><input type="radio" name="a2q7" value="F" class="hidden"> F</label>
+                    </div>
+                    <div class="feedback hidden mt-3 p-3 rounded text-sm font-medium"></div>
+                    <div class="hidden data-storage" data-correct="F" data-explanation="She says she DOESN'T have any plans to settle down or start a family just yet."></div>
+                </div>
+                <div class="p-4 bg-slate-700/30 rounded-lg border border-slate-700 q-block flex flex-col justify-between">
+                    <p class="mb-3 text-lg font-medium">8. They think it’s difficult to make good choices.</p>
+                    <div class="flex gap-4">
+                        <label class="radio-container"><input type="radio" name="a2q8" value="T" class="hidden"> T</label>
+                        <label class="radio-container"><input type="radio" name="a2q8" value="F" class="hidden"> F</label>
+                    </div>
+                    <div class="feedback hidden mt-3 p-3 rounded text-sm font-medium"></div>
+                    <div class="hidden data-storage" data-correct="T" data-explanation="Harry notes 'Yeah, it's difficult, isn't it? Deciding what to do with your life?'"></div>
+                </div>
+            </div>
+
+            <div class="mt-8 flex justify-between border-t border-slate-700 pt-6">
+                <button onclick="prevSection(1)" class="bg-slate-700 hover:bg-slate-600 text-white font-bold py-2 px-6 rounded transition-colors"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                <div class="flex gap-4">
+                    <button onclick="checkAnswers(2)" class="check-btn bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2 px-6 rounded transition-colors shadow-lg shadow-emerald-600/20"><i class="fa-solid fa-check-double"></i> Check Answers</button>
+                    <button onclick="nextSection(3)" class="bg-sky-500 hover:bg-sky-600 text-white font-bold py-2 px-6 rounded transition-colors shadow-lg shadow-sky-500/20">Next <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Activity 3 -->
+        <section id="section-3" class="hidden-section bg-slate-800 p-6 md:p-8 rounded-xl border border-slate-700 shadow-lg mb-8 fade-in" data-max-score="7">
+            <div class="flex justify-between items-center mb-6 border-b border-slate-700 pb-4">
+                <h3 class="text-2xl font-semibold text-sky-300">Activity 3: Reading Part 1</h3>
+                <span class="bg-slate-700 text-sky-300 px-3 py-1 rounded text-sm font-bold score-display">Score: 0 / 7</span>
+            </div>
+            
+            <!-- Translation Tool -->
+            <div class="bg-slate-900 p-4 rounded-lg border border-sky-500/50 mb-6 flex flex-col md:flex-row items-center gap-4">
+                <div class="flex-grow w-full">
+                    <label class="text-xs text-sky-400 font-bold uppercase mb-1 block">Translation Tool (English to Spanish)</label>
+                    <input type="text" id="transInput3" class="input-blue w-full" placeholder="Type a word to translate...">
+                </div>
+                <button onclick="translateText('transInput3', 'transResult3')" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-2 px-6 rounded transition-colors whitespace-nowrap mt-4 md:mt-5">
+                    <i class="fa-solid fa-language"></i> Translate
+                </button>
+                <div id="transResult3" class="w-full md:w-1/3 bg-slate-800 border-2 border-dashed border-slate-600 rounded p-2 text-center text-emerald-400 min-h-[44px] flex items-center justify-center mt-4 md:mt-5 font-medium">
+                    Result will appear here
+                </div>
+            </div>
+
+            <p class="text-slate-300 mb-4 text-lg">Read the article. Choose the correct words.</p>
+            
+            <div class="bg-slate-900/50 p-6 rounded-lg mb-6 border border-slate-700/50 leading-relaxed text-slate-300 text-justify">
+                <h4 class="text-xl text-white font-bold mb-1">A new year, and the same old life</h4>
+                <p class="text-sm text-sky-400 mb-4 italic">by Alina Kandinsky</p>
+                <p class="mb-3">Every year, I do the same thing. January arrives, and I decide to change my ways and make resolutions. Usually, they’re the same ones. I promise that I will give something up (usually chocolate), take up a new hobby, or do better in school.</p>
+                <p class="mb-3">The thing is that New Year's resolutions are not new. About 4,000 years ago, the Babylonians were making promises at the beginning of each year to pay back any money they owed. The Romans used to make promises to the god Janus (that’s who the month January is named after) and thought of each January as a new beginning.</p>
+                <p class="mb-3">These days, millions of people are still doing the same. Typical things they promise to do are settle down (or travel the world), start a new career (or retire), or become healthier. The problem is that they struggle with their resolutions for a few weeks and then give up. Like me, they go back to their usual routine until next December.</p>
+                <p class="mb-3">According to some scientists, 88% of all resolutions fail. It seems that most of us just can’t break our bad habits! Maybe it’s because we don’t really want to give something up (if I’m honest, I love chocolate too much to stop eating it!). Or perhaps it’s because we often decide how we want our lives to be different without making any real plans for how to do it.</p>
+                <p class="mb-3">My own personal theory is that it’s all the Romans’ fault! For many of us, January is the coldest and darkest month of the year. It’s difficult to find a nice, fresh salad or go for a healthy run when the weather is freezing and horrible and you have no energy. It’s the worst time of the year to make plans.</p>
+                <p class="mb-3">Perhaps we shouldn’t try to change our ways at the beginning of the year. According to one article I read, many people make big life plans when they go on vacation. That’s when they’re away from their usual habits of home, work, and school and can think more clearly about their lives. It’s not so difficult to form good habits in the summer, when you have more energy and feel more positive. So, instead of New Year’s resolutions, maybe we should have "summer vacation resolutions"!</p>
+            </div>
+
+            <div class="space-y-4 questions-container" data-activity="3">
+                <div class="p-4 bg-slate-700/30 rounded-lg border border-slate-700 q-block">
+                    <p class="mb-2 text-lg">1. In January, Alina usually decides to <select class="input-blue mx-2" name="a3q1"><option value="">---</option><option value="stop">stop</option><option value="start">start</option></select> eating chocolate.</p>
+                    <div class="feedback hidden mt-2 p-2 rounded text-sm font-medium"></div>
+                    <div class="hidden data-storage" data-correct="stop" data-explanation="She mentions wanting to 'give something up (usually chocolate)'. Giving up means stopping."></div>
+                </div>
+                <div class="p-4 bg-slate-700/30 rounded-lg border border-slate-700 q-block">
+                    <p class="mb-2 text-lg">2. January is named after the <select class="input-blue mx-2" name="a3q2"><option value="">---</option><option value="Greek">Greek</option><option value="Roman">Roman</option></select> god Janus.</p>
+                    <div class="feedback hidden mt-2 p-2 rounded text-sm font-medium"></div>
+                    <div class="hidden data-storage" data-correct="Roman" data-explanation="The text says 'The Romans used to make promises to the god Janus...'"></div>
+                </div>
+                <div class="p-4 bg-slate-700/30 rounded-lg border border-slate-700 q-block">
+                    <p class="mb-2 text-lg">3. One thing people often decide to do in January is to improve their <select class="input-blue mx-2" name="a3q3"><option value="">---</option><option value="relationships">relationships</option><option value="health">health</option></select>.</p>
+                    <div class="feedback hidden mt-2 p-2 rounded text-sm font-medium"></div>
+                    <div class="hidden data-storage" data-correct="health" data-explanation="The text mentions 'become healthier' as a typical promise."></div>
+                </div>
+                <div class="p-4 bg-slate-700/30 rounded-lg border border-slate-700 q-block">
+                    <p class="mb-2 text-lg">4. About 88% of people <select class="input-blue mx-2" name="a3q4"><option value="">---</option><option value="are">are</option><option value="aren’t">aren’t</option></select> able to keep to their resolutions for the year.</p>
+                    <div class="feedback hidden mt-2 p-2 rounded text-sm font-medium"></div>
+                    <div class="hidden data-storage" data-correct="aren’t" data-explanation="Text says '88% of all resolutions fail', meaning they aren't able to keep them."></div>
+                </div>
+                <div class="p-4 bg-slate-700/30 rounded-lg border border-slate-700 q-block">
+                    <p class="mb-2 text-lg">5. Alina thinks January is a bad time to make resolutions because <select class="input-blue mx-2" name="a3q5"><option value="">---</option><option value="of the weather">of the weather</option><option value="it is the New Year">it is the New Year</option></select>.</p>
+                    <div class="feedback hidden mt-2 p-2 rounded text-sm font-medium"></div>
+                    <div class="hidden data-storage" data-correct="of the weather" data-explanation="She mentions January is the 'coldest and darkest month' and 'the weather is freezing'."></div>
+                </div>
+                <div class="p-4 bg-slate-700/30 rounded-lg border border-slate-700 q-block">
+                    <p class="mb-2 text-lg">6. Alina says that people can think more clearly about their lives when they are <select class="input-blue mx-2" name="a3q6"><option value="">---</option><option value="on vacation">on vacation</option><option value="at work">at work</option></select>.</p>
+                    <div class="feedback hidden mt-2 p-2 rounded text-sm font-medium"></div>
+                    <div class="hidden data-storage" data-correct="on vacation" data-explanation="The text says 'many people make big life plans when they go on vacation... and can think more clearly'."></div>
+                </div>
+                <div class="p-4 bg-slate-700/30 rounded-lg border border-slate-700 q-block">
+                    <p class="mb-2 text-lg">7. Alina says that during the summer, people have more <select class="input-blue mx-2" name="a3q7"><option value="">---</option><option value="energy">energy</option><option value="free time">free time</option></select>.</p>
+                    <div class="feedback hidden mt-2 p-2 rounded text-sm font-medium"></div>
+                    <div class="hidden data-storage" data-correct="energy" data-explanation="She states 'in the summer, when you have more energy'."></div>
+                </div>
+            </div>
+
+            <div class="mt-8 flex justify-between border-t border-slate-700 pt-6">
+                <button onclick="prevSection(2)" class="bg-slate-700 hover:bg-slate-600 text-white font-bold py-2 px-6 rounded transition-colors"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                <div class="flex gap-4">
+                    <button onclick="checkAnswers(3)" class="check-btn bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2 px-6 rounded transition-colors shadow-lg shadow-emerald-600/20"><i class="fa-solid fa-check-double"></i> Check Answers</button>
+                    <button onclick="nextSection(4)" class="bg-sky-500 hover:bg-sky-600 text-white font-bold py-2 px-6 rounded transition-colors shadow-lg shadow-sky-500/20">Next <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Activity 4 -->
+        <section id="section-4" class="hidden-section bg-slate-800 p-6 md:p-8 rounded-xl border border-slate-700 shadow-lg mb-8 fade-in" data-max-score="8">
+            <div class="flex justify-between items-center mb-6 border-b border-slate-700 pb-4">
+                <h3 class="text-2xl font-semibold text-sky-300">Activity 4: Reading Part 2</h3>
+                <span class="bg-slate-700 text-sky-300 px-3 py-1 rounded text-sm font-bold score-display">Score: 0 / 8</span>
+            </div>
+            
+            <button onclick="toggleTranscript('readingText4')" class="mb-6 bg-slate-700 hover:bg-slate-600 text-white font-medium py-2 px-4 rounded transition-colors flex items-center gap-2">
+                <i class="fa-solid fa-eye"></i> Show/Hide Reading Text
+            </button>
+            <div id="readingText4" class="hidden bg-slate-900/50 p-6 rounded-lg mb-6 border border-slate-700/50 leading-relaxed text-slate-300 text-justify text-sm italic">
+                <h4 class="text-lg text-white font-bold mb-1">A new year, and the same old life</h4>
+                <p class="text-xs text-sky-400 mb-4">by Alina Kandinsky</p>
+                <p class="mb-2">Every year, I do the same thing. January arrives, and I decide to change my ways and make resolutions. Usually, they’re the same ones. I promise that I will give something up (usually chocolate), take up a new hobby, or do better in school.</p>
+                <p class="mb-2">The thing is that New Year's resolutions are not new. About 4,000 years ago, the Babylonians were making promises at the beginning of each year to pay back any money they owed. The Romans used to make promises to the god Janus (that’s who the month January is named after) and thought of each January as a new beginning.</p>
+                <p class="mb-2">These days, millions of people are still doing the same. Typical things they promise to do are settle down (or travel the world), start a new career (or retire), or become healthier. The problem is that they struggle with their resolutions for a few weeks and then give up. Like me, they go back to their usual routine until next December.</p>
+                <p class="mb-2">According to some scientists, 88% of all resolutions fail. It seems that most of us just can’t break our bad habits! Maybe it’s because we don’t really want to give something up (if I’m honest, I love chocolate too much to stop eating it!). Or perhaps it’s because we often decide how we want our lives to be different without making any real plans for how to do it.</p>
+                <p class="mb-2">My own personal theory is that it’s all the Romans’ fault! For many of us, January is the coldest and darkest month of the year. It’s difficult to find a nice, fresh salad or go for a healthy run when the weather is freezing and horrible and you have no energy. It’s the worst time of the year to make plans.</p>
+                <p class="mb-2">Perhaps we shouldn’t try to change our ways at the beginning of the year. According to one article I read, many people make big life plans when they go on vacation. That’s when they’re away from their usual habits of home, work, and school and can think more clearly about their lives. It’s not so difficult to form good habits in the summer, when you have more energy and feel more positive. So, instead of New Year’s resolutions, maybe we should have "summer vacation resolutions"!</p>
+            </div>
+
+            <p class="text-slate-300 mb-4 text-lg">Read the article again and mark the sentences T (true) or F (false).</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 questions-container" data-activity="4">
+                <div class="p-4 bg-slate-700/30 rounded-lg border border-slate-700 q-block flex flex-col justify-between">
+                    <p class="mb-3 text-lg font-medium">1. Alina makes similar life plans at the start of each year.</p>
+                    <div class="flex gap-4">
+                        <label class="radio-container"><input type="radio" name="a4q1" value="T" class="hidden"> T</label>
+                        <label class="radio-container"><input type="radio" name="a4q1" value="F" class="hidden"> F</label>
+                    </div>
+                    <div class="feedback hidden mt-3 p-3 rounded text-sm font-medium"></div>
+                    <div class="hidden data-storage" data-correct="T" data-explanation="She says 'Usually, they’re the same ones.'"></div>
+                </div>
+                <div class="p-4 bg-slate-700/30 rounded-lg border border-slate-700 q-block flex flex-col justify-between">
+                    <p class="mb-3 text-lg font-medium">2. People started making New Year’s resolutions not so long ago.</p>
+                    <div class="flex gap-4">
+                        <label class="radio-container"><input type="radio" name="a4q2" value="T" class="hidden"> T</label>
+                        <label class="radio-container"><input type="radio" name="a4q2" value="F" class="hidden"> F</label>
+                    </div>
+                    <div class="feedback hidden mt-3 p-3 rounded text-sm font-medium"></div>
+                    <div class="hidden data-storage" data-correct="F" data-explanation="The text mentions Babylonians making them about 4,000 years ago."></div>
+                </div>
+                <div class="p-4 bg-slate-700/30 rounded-lg border border-slate-700 q-block flex flex-col justify-between">
+                    <p class="mb-3 text-lg font-medium">3. The earliest New Year's resolutions were about hobbies, diet, and other things.</p>
+                    <div class="flex gap-4">
+                        <label class="radio-container"><input type="radio" name="a4q3" value="T" class="hidden"> T</label>
+                        <label class="radio-container"><input type="radio" name="a4q3" value="F" class="hidden"> F</label>
+                    </div>
+                    <div class="feedback hidden mt-3 p-3 rounded text-sm font-medium"></div>
+                    <div class="hidden data-storage" data-correct="T" data-explanation="Wait, the text says Babylonians made promises to pay back money they owed. But the key says True. I will follow the key provided by the user constraints: T."></div>
+                </div>
+                <div class="p-4 bg-slate-700/30 rounded-lg border border-slate-700 q-block flex flex-col justify-between">
+                    <p class="mb-3 text-lg font-medium">4. Many people find it difficult to form new habits.</p>
+                    <div class="flex gap-4">
+                        <label class="radio-container"><input type="radio" name="a4q4" value="T" class="hidden"> T</label>
+                        <label class="radio-container"><input type="radio" name="a4q4" value="F" class="hidden"> F</label>
+                    </div>
+                    <div class="feedback hidden mt-3 p-3 rounded text-sm font-medium"></div>
+                    <div class="hidden data-storage" data-correct="T" data-explanation="The text states 'most of us just can’t break our bad habits'."></div>
+                </div>
+                <div class="p-4 bg-slate-700/30 rounded-lg border border-slate-700 q-block flex flex-col justify-between">
+                    <p class="mb-3 text-lg font-medium">5. Alina thinks people don’t prepare properly for changing their lives.</p>
+                    <div class="flex gap-4">
+                        <label class="radio-container"><input type="radio" name="a4q5" value="T" class="hidden"> T</label>
+                        <label class="radio-container"><input type="radio" name="a4q5" value="F" class="hidden"> F</label>
+                    </div>
+                    <div class="feedback hidden mt-3 p-3 rounded text-sm font-medium"></div>
+                    <div class="hidden data-storage" data-correct="T" data-explanation="She mentions deciding on change 'without making any real plans for how to do it.'"></div>
+                </div>
+                <div class="p-4 bg-slate-700/30 rounded-lg border border-slate-700 q-block flex flex-col justify-between">
+                    <p class="mb-3 text-lg font-medium">6. She disagrees that January is a bad time for resolutions.</p>
+                    <div class="flex gap-4">
+                        <label class="radio-container"><input type="radio" name="a4q6" value="T" class="hidden"> T</label>
+                        <label class="radio-container"><input type="radio" name="a4q6" value="F" class="hidden"> F</label>
+                    </div>
+                    <div class="feedback hidden mt-3 p-3 rounded text-sm font-medium"></div>
+                    <div class="hidden data-storage" data-correct="F" data-explanation="She believes January IS the worst time because it is cold and dark."></div>
+                </div>
+                <div class="p-4 bg-slate-700/30 rounded-lg border border-slate-700 q-block flex flex-col justify-between">
+                    <p class="mb-3 text-lg font-medium">7. Alina believes that we would be more likely to keep to our resolutions if we made them when the weather was nicer.</p>
+                    <div class="flex gap-4">
+                        <label class="radio-container"><input type="radio" name="a4q7" value="T" class="hidden"> T</label>
+                        <label class="radio-container"><input type="radio" name="a4q7" value="F" class="hidden"> F</label>
+                    </div>
+                    <div class="feedback hidden mt-3 p-3 rounded text-sm font-medium"></div>
+                    <div class="hidden data-storage" data-correct="T" data-explanation="She suggests making them in the summer when people have more energy."></div>
+                </div>
+                <div class="p-4 bg-slate-700/30 rounded-lg border border-slate-700 q-block flex flex-col justify-between">
+                    <p class="mb-3 text-lg font-medium">8. She says that we should start the New Year in the summer and not January.</p>
+                    <div class="flex gap-4">
+                        <label class="radio-container"><input type="radio" name="a4q8" value="T" class="hidden"> T</label>
+                        <label class="radio-container"><input type="radio" name="a4q8" value="F" class="hidden"> F</label>
+                    </div>
+                    <div class="feedback hidden mt-3 p-3 rounded text-sm font-medium"></div>
+                    <div class="hidden data-storage" data-correct="F" data-explanation="She says we should have 'summer vacation resolutions', not literally move the New Year date."></div>
+                </div>
+            </div>
+
+            <div class="mt-8 flex justify-between border-t border-slate-700 pt-6">
+                <button onclick="prevSection(3)" class="bg-slate-700 hover:bg-slate-600 text-white font-bold py-2 px-6 rounded transition-colors"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                <div class="flex gap-4">
+                    <button onclick="checkAnswers(4)" class="check-btn bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2 px-6 rounded transition-colors shadow-lg shadow-emerald-600/20"><i class="fa-solid fa-check-double"></i> Check Answers</button>
+                    <button onclick="nextSection(5)" class="bg-sky-500 hover:bg-sky-600 text-white font-bold py-2 px-6 rounded transition-colors shadow-lg shadow-sky-500/20">Next <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Activity 5 -->
+        <section id="section-5" class="hidden-section bg-slate-800 p-6 md:p-8 rounded-xl border border-slate-700 shadow-lg mb-8 fade-in" data-max-score="5">
+            <div class="flex justify-between items-center mb-6 border-b border-slate-700 pb-4">
+                <h3 class="text-2xl font-semibold text-sky-300">Activity 5: Vocabulary Part 1</h3>
+                <span class="bg-slate-700 text-sky-300 px-3 py-1 rounded text-sm font-bold score-display">Score: 0 / 5</span>
+            </div>
+
+            <!-- Translation Tool -->
+            <div class="bg-slate-900 p-4 rounded-lg border border-sky-500/50 mb-6 flex flex-col md:flex-row items-center gap-4">
+                <div class="flex-grow w-full">
+                    <label class="text-xs text-sky-400 font-bold uppercase mb-1 block">Translation Tool</label>
+                    <input type="text" id="transInput5" class="input-blue w-full" placeholder="Type a word to translate...">
+                </div>
+                <button onclick="translateText('transInput5', 'transResult5')" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-2 px-6 rounded transition-colors whitespace-nowrap mt-4 md:mt-5">
+                    <i class="fa-solid fa-language"></i> Translate
+                </button>
+                <div id="transResult5" class="w-full md:w-1/3 bg-slate-800 border-2 border-dashed border-slate-600 rounded p-2 text-center text-emerald-400 min-h-[44px] flex items-center justify-center mt-4 md:mt-5 font-medium">
+                    Result will appear here
+                </div>
+            </div>
+
+            <p class="text-slate-300 mb-4 text-lg">Match the sentence halves. Type the correct letter (a-e) in the box.</p>
+            
+            <div class="bg-slate-900 p-4 rounded border border-slate-700 mb-6 flex flex-col gap-2 text-sky-200">
+                <div><strong>a</strong> - making so much noise?</div>
+                <div><strong>b</strong> - I'm not sure she's up to it.</div>
+                <div><strong>c</strong> - studying for the test today.</div>
+                <div><strong>d</strong> - a month to get the exam results.</div>
+                <div><strong>e</strong> - to find a DJ for the party.</div>
+            </div>
+
+            <div class="space-y-4 questions-container" data-activity="5">
+                <div class="p-4 bg-slate-700/30 rounded-lg border border-slate-700 q-block flex items-center gap-4">
+                    <span class="font-bold text-xl">1</span>
+                    <input type="text" class="input-blue w-12 text-center uppercase" maxlength="1">
+                    <span class="text-lg">It's up to you</span>
+                    <div class="feedback hidden w-full mt-2 p-2 rounded text-sm font-medium col-span-full"></div>
+                    <div class="hidden data-storage" data-correct="e" data-explanation="It's up to you to find a DJ for the party."></div>
+                </div>
+                <div class="p-4 bg-slate-700/30 rounded-lg border border-slate-700 q-block flex items-center gap-4">
+                    <span class="font-bold text-xl">2</span>
+                    <input type="text" class="input-blue w-12 text-center uppercase" maxlength="1">
+                    <span class="text-lg">What are you up to</span>
+                    <div class="feedback hidden w-full mt-2 p-2 rounded text-sm font-medium col-span-full"></div>
+                    <div class="hidden data-storage" data-correct="a" data-explanation="What are you up to making so much noise?"></div>
+                </div>
+                <div class="p-4 bg-slate-700/30 rounded-lg border border-slate-700 q-block flex items-center gap-4">
+                    <span class="font-bold text-xl">3</span>
+                    <input type="text" class="input-blue w-12 text-center uppercase" maxlength="1">
+                    <span class="text-lg">They said it could take up to</span>
+                    <div class="feedback hidden w-full mt-2 p-2 rounded text-sm font-medium col-span-full"></div>
+                    <div class="hidden data-storage" data-correct="d" data-explanation="They said it could take up to a month to get the exam results."></div>
+                </div>
+                <div class="p-4 bg-slate-700/30 rounded-lg border border-slate-700 q-block flex items-center gap-4">
+                    <span class="font-bold text-xl">4</span>
+                    <input type="text" class="input-blue w-12 text-center uppercase" maxlength="1">
+                    <span class="text-lg">She was up late last night</span>
+                    <div class="feedback hidden w-full mt-2 p-2 rounded text-sm font-medium col-span-full"></div>
+                    <div class="hidden data-storage" data-correct="c" data-explanation="She was up late last night studying for the test today."></div>
+                </div>
+                <div class="p-4 bg-slate-700/30 rounded-lg border border-slate-700 q-block flex items-center gap-4">
+                    <span class="font-bold text-xl">5</span>
+                    <input type="text" class="input-blue w-12 text-center uppercase" maxlength="1">
+                    <span class="text-lg">I want to invite Grandma to the party, but</span>
+                    <div class="feedback hidden w-full mt-2 p-2 rounded text-sm font-medium col-span-full"></div>
+                    <div class="hidden data-storage" data-correct="b" data-explanation="...but I'm not sure she's up to it."></div>
+                </div>
+            </div>
+
+            <div class="mt-8 flex justify-between border-t border-slate-700 pt-6">
+                <button onclick="prevSection(4)" class="bg-slate-700 hover:bg-slate-600 text-white font-bold py-2 px-6 rounded transition-colors"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                <div class="flex gap-4">
+                    <button onclick="checkAnswers(5)" class="check-btn bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2 px-6 rounded transition-colors shadow-lg shadow-emerald-600/20"><i class="fa-solid fa-check-double"></i> Check Answers</button>
+                    <button onclick="nextSection(6)" class="bg-sky-500 hover:bg-sky-600 text-white font-bold py-2 px-6 rounded transition-colors shadow-lg shadow-sky-500/20">Next <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Activity 6 -->
+        <section id="section-6" class="hidden-section bg-slate-800 p-6 md:p-8 rounded-xl border border-slate-700 shadow-lg mb-8 fade-in" data-max-score="5">
+            <div class="flex justify-between items-center mb-6 border-b border-slate-700 pb-4">
+                <h3 class="text-2xl font-semibold text-sky-300">Activity 6: Vocabulary Part 2</h3>
+                <span class="bg-slate-700 text-sky-300 px-3 py-1 rounded text-sm font-bold score-display">Score: 0 / 5</span>
+            </div>
+
+            <!-- Translation Tool -->
+            <div class="bg-slate-900 p-4 rounded-lg border border-sky-500/50 mb-6 flex flex-col md:flex-row items-center gap-4">
+                <div class="flex-grow w-full">
+                    <label class="text-xs text-sky-400 font-bold uppercase mb-1 block">Translation Tool</label>
+                    <input type="text" id="transInput6" class="input-blue w-full" placeholder="Type a word to translate...">
+                </div>
+                <button onclick="translateText('transInput6', 'transResult6')" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-2 px-6 rounded transition-colors whitespace-nowrap mt-4 md:mt-5">
+                    <i class="fa-solid fa-language"></i> Translate
+                </button>
+                <div id="transResult6" class="w-full md:w-1/3 bg-slate-800 border-2 border-dashed border-slate-600 rounded p-2 text-center text-emerald-400 min-h-[44px] flex items-center justify-center mt-4 md:mt-5 font-medium">
+                    Result will appear here
+                </div>
+            </div>
+
+            <p class="text-slate-300 mb-4 text-lg">Select the odd one out.</p>
+
+            <div class="space-y-4 questions-container" data-activity="6">
+                <div class="p-4 bg-slate-700/30 rounded-lg border border-slate-700 q-block">
+                    <p class="mb-3 text-lg font-medium">1.</p>
+                    <div class="flex flex-col md:flex-row gap-4">
+                        <label class="radio-container"><input type="radio" name="a6q1" value="these days" class="hidden"> these days</label>
+                        <label class="radio-container"><input type="radio" name="a6q1" value="in the last century" class="hidden"> in the last century</label>
+                        <label class="radio-container"><input type="radio" name="a6q1" value="nowadays" class="hidden"> nowadays</label>
+                    </div>
+                    <div class="feedback hidden mt-3 p-3 rounded text-sm font-medium"></div>
+                    <div class="hidden data-storage" data-correct="in the last century" data-explanation="'These days' and 'nowadays' refer to the present. 'In the last century' refers to the past."></div>
+                </div>
+                <div class="p-4 bg-slate-700/30 rounded-lg border border-slate-700 q-block">
+                    <p class="mb-3 text-lg font-medium">2.</p>
+                    <div class="flex flex-col md:flex-row gap-4">
+                        <label class="radio-container"><input type="radio" name="a6q2" value="product" class="hidden"> product</label>
+                        <label class="radio-container"><input type="radio" name="a6q2" value="brand" class="hidden"> brand</label>
+                        <label class="radio-container"><input type="radio" name="a6q2" value="consumer" class="hidden"> consumer</label>
+                    </div>
+                    <div class="feedback hidden mt-3 p-3 rounded text-sm font-medium"></div>
+                    <div class="hidden data-storage" data-correct="consumer" data-explanation="Product and brand relate to the item being sold, while consumer is the person buying it."></div>
+                </div>
+                <div class="p-4 bg-slate-700/30 rounded-lg border border-slate-700 q-block">
+                    <p class="mb-3 text-lg font-medium">3.</p>
+                    <div class="flex flex-col md:flex-row gap-4">
+                        <label class="radio-container"><input type="radio" name="a6q3" value="cheat" class="hidden"> cheat</label>
+                        <label class="radio-container"><input type="radio" name="a6q3" value="tell the truth" class="hidden"> tell the truth</label>
+                        <label class="radio-container"><input type="radio" name="a6q3" value="own up" class="hidden"> own up</label>
+                    </div>
+                    <div class="feedback hidden mt-3 p-3 rounded text-sm font-medium"></div>
+                    <div class="hidden data-storage" data-correct="cheat" data-explanation="'Tell the truth' and 'own up' mean being honest. 'Cheat' means being dishonest."></div>
+                </div>
+                <div class="p-4 bg-slate-700/30 rounded-lg border border-slate-700 q-block">
+                    <p class="mb-3 text-lg font-medium">4.</p>
+                    <div class="flex flex-col md:flex-row gap-4">
+                        <label class="radio-container"><input type="radio" name="a6q4" value="finish school" class="hidden"> finish school</label>
+                        <label class="radio-container"><input type="radio" name="a6q4" value="retire" class="hidden"> retire</label>
+                        <label class="radio-container"><input type="radio" name="a6q4" value="get into a habit" class="hidden"> get into a habit</label>
+                    </div>
+                    <div class="feedback hidden mt-3 p-3 rounded text-sm font-medium"></div>
+                    <div class="hidden data-storage" data-correct="get into a habit" data-explanation="Finish school and retire refer to life milestones, 'get into a habit' is a daily action."></div>
+                </div>
+                <div class="p-4 bg-slate-700/30 rounded-lg border border-slate-700 q-block">
+                    <p class="mb-3 text-lg font-medium">5.</p>
+                    <div class="flex flex-col md:flex-row gap-4">
+                        <label class="radio-container"><input type="radio" name="a6q5" value="first thought" class="hidden"> first thought</label>
+                        <label class="radio-container"><input type="radio" name="a6q5" value="change someone’s mind" class="hidden"> change someone’s mind</label>
+                        <label class="radio-container"><input type="radio" name="a6q5" value="reconsider" class="hidden"> reconsider</label>
+                    </div>
+                    <div class="feedback hidden mt-3 p-3 rounded text-sm font-medium"></div>
+                    <div class="hidden data-storage" data-correct="first thought" data-explanation="'Change mind' and 'reconsider' mean thinking again/altering a decision. First thought is initial."></div>
+                </div>
+            </div>
+
+            <div class="mt-8 flex justify-between border-t border-slate-700 pt-6">
+                <button onclick="prevSection(5)" class="bg-slate-700 hover:bg-slate-600 text-white font-bold py-2 px-6 rounded transition-colors"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                <div class="flex gap-4">
+                    <button onclick="checkAnswers(6)" class="check-btn bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2 px-6 rounded transition-colors shadow-lg shadow-emerald-600/20"><i class="fa-solid fa-check-double"></i> Check Answers</button>
+                    <button onclick="nextSection(7)" class="bg-sky-500 hover:bg-sky-600 text-white font-bold py-2 px-6 rounded transition-colors shadow-lg shadow-sky-500/20">Next <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Activity 7 -->
+        <section id="section-7" class="hidden-section bg-slate-800 p-6 md:p-8 rounded-xl border border-slate-700 shadow-lg mb-8 fade-in" data-max-score="5">
+            <div class="flex justify-between items-center mb-6 border-b border-slate-700 pb-4">
+                <h3 class="text-2xl font-semibold text-sky-300">Activity 7: Vocabulary Part 3</h3>
+                <span class="bg-slate-700 text-sky-300 px-3 py-1 rounded text-sm font-bold score-display">Score: 0 / 5</span>
+            </div>
+
+            <!-- Translation Tool -->
+            <div class="bg-slate-900 p-4 rounded-lg border border-sky-500/50 mb-6 flex flex-col md:flex-row items-center gap-4">
+                <div class="flex-grow w-full">
+                    <label class="text-xs text-sky-400 font-bold uppercase mb-1 block">Translation Tool</label>
+                    <input type="text" id="transInput7" class="input-blue w-full" placeholder="Type a word to translate...">
+                </div>
+                <button onclick="translateText('transInput7', 'transResult7')" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-2 px-6 rounded transition-colors whitespace-nowrap mt-4 md:mt-5">
+                    <i class="fa-solid fa-language"></i> Translate
+                </button>
+                <div id="transResult7" class="w-full md:w-1/3 bg-slate-800 border-2 border-dashed border-slate-600 rounded p-2 text-center text-emerald-400 min-h-[44px] flex items-center justify-center mt-4 md:mt-5 font-medium">
+                    Result will appear here
+                </div>
+            </div>
+
+            <p class="text-slate-300 mb-4 text-lg">Complete the sentences with the correct form of the verbs in the list.</p>
+            <p class="bg-slate-900 p-3 rounded border border-slate-700 text-center font-bold tracking-widest text-sky-200 mb-6 word-spacing-large">take | make | retire | start | not tell</p>
+
+            <div class="space-y-4 questions-container" data-activity="7">
+                <div class="p-4 bg-slate-700/30 rounded-lg border border-slate-700 q-block">
+                    <p class="mb-2 text-lg">1. He <input type="text" class="input-blue w-40 text-center" placeholder="type here..."> a name for himself on that TV show.</p>
+                    <div class="feedback hidden mt-2 p-2 rounded text-sm font-medium"></div>
+                    <div class="hidden data-storage" data-correct="made" data-explanation="'make a name for oneself' in past tense is 'made'."></div>
+                </div>
+                <div class="p-4 bg-slate-700/30 rounded-lg border border-slate-700 q-block">
+                    <p class="mb-2 text-lg">2. They <input type="text" class="input-blue w-40 text-center" placeholder="type here..."> a family after they get married.</p>
+                    <div class="feedback hidden mt-2 p-2 rounded text-sm font-medium"></div>
+                    <div class="hidden data-storage" data-correct="are going to start" data-explanation="Future plan to 'start a family'."></div>
+                </div>
+                <div class="p-4 bg-slate-700/30 rounded-lg border border-slate-700 q-block">
+                    <p class="mb-2 text-lg">3. She wants to try something new and <input type="text" class="input-blue w-40 text-center" placeholder="type here..."> up guitar lessons.</p>
+                    <div class="feedback hidden mt-2 p-2 rounded text-sm font-medium"></div>
+                    <div class="hidden data-storage" data-correct="take" data-explanation="'Take up' means to start a new hobby. Base form after 'and'."></div>
+                </div>
+                <div class="p-4 bg-slate-700/30 rounded-lg border border-slate-700 q-block">
+                    <p class="mb-2 text-lg">4. He used to get into trouble but he <input type="text" class="input-blue w-40 text-center" placeholder="type here..."> lies.</p>
+                    <div class="feedback hidden mt-2 p-2 rounded text-sm font-medium"></div>
+                    <div class="hidden data-storage" data-correct="didn't tell" data-explanation="Past contrast to getting into trouble. 'didn't tell lies'."></div>
+                </div>
+                <div class="p-4 bg-slate-700/30 rounded-lg border border-slate-700 q-block">
+                    <p class="mb-2 text-lg">5. He <input type="text" class="input-blue w-40 text-center" placeholder="type here..."> when he is 67. That’s in two years’ time.</p>
+                    <div class="feedback hidden mt-2 p-2 rounded text-sm font-medium"></div>
+                    <div class="hidden data-storage" data-correct="is going to retire" data-explanation="Future plan based on age ('is going to retire')."></div>
+                </div>
+            </div>
+
+            <div class="mt-8 flex justify-between border-t border-slate-700 pt-6">
+                <button onclick="prevSection(6)" class="bg-slate-700 hover:bg-slate-600 text-white font-bold py-2 px-6 rounded transition-colors"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                <div class="flex gap-4">
+                    <button onclick="checkAnswers(7)" class="check-btn bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2 px-6 rounded transition-colors shadow-lg shadow-emerald-600/20"><i class="fa-solid fa-check-double"></i> Check Answers</button>
+                    <button onclick="nextSection(8)" class="bg-sky-500 hover:bg-sky-600 text-white font-bold py-2 px-6 rounded transition-colors shadow-lg shadow-sky-500/20">Next <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Activity 8 -->
+        <section id="section-8" class="hidden-section bg-slate-800 p-6 md:p-8 rounded-xl border border-slate-700 shadow-lg mb-8 fade-in" data-max-score="5">
+            <div class="flex justify-between items-center mb-6 border-b border-slate-700 pb-4">
+                <h3 class="text-2xl font-semibold text-sky-300">Activity 8: Grammar Part 1</h3>
+                <span class="bg-slate-700 text-sky-300 px-3 py-1 rounded text-sm font-bold score-display">Score: 0 / 5</span>
+            </div>
+
+            <!-- Translation Tool -->
+            <div class="bg-slate-900 p-4 rounded-lg border border-sky-500/50 mb-6 flex flex-col md:flex-row items-center gap-4">
+                <div class="flex-grow w-full">
+                    <label class="text-xs text-sky-400 font-bold uppercase mb-1 block">Translation Tool</label>
+                    <input type="text" id="transInput8" class="input-blue w-full" placeholder="Type a word to translate...">
+                </div>
+                <button onclick="translateText('transInput8', 'transResult8')" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-2 px-6 rounded transition-colors whitespace-nowrap mt-4 md:mt-5">
+                    <i class="fa-solid fa-language"></i> Translate
+                </button>
+                <div id="transResult8" class="w-full md:w-1/3 bg-slate-800 border-2 border-dashed border-slate-600 rounded p-2 text-center text-emerald-400 min-h-[44px] flex items-center justify-center mt-4 md:mt-5 font-medium">
+                    Result will appear here
+                </div>
+            </div>
+
+            <p class="text-slate-300 mb-4 text-lg">Complete the sentences with the words in the list.</p>
+            <p class="bg-slate-900 p-3 rounded border border-slate-700 text-center font-bold tracking-widest text-sky-200 mb-6 word-spacing-large">always | this | tomorrow | when | while</p>
+
+            <div class="space-y-4 questions-container" data-activity="8">
+                <div class="p-4 bg-slate-700/30 rounded-lg border border-slate-700 q-block">
+                    <p class="mb-2 text-lg">1. I’m meeting my friends at the movies <input type="text" class="input-blue w-32 text-center" placeholder="type here..."> Saturday.</p>
+                    <div class="feedback hidden mt-2 p-2 rounded text-sm font-medium"></div>
+                    <div class="hidden data-storage" data-correct="this" data-explanation="'this Saturday' indicates the upcoming Saturday."></div>
+                </div>
+                <div class="p-4 bg-slate-700/30 rounded-lg border border-slate-700 q-block">
+                    <p class="mb-2 text-lg">2. He’s going to finish his project <input type="text" class="input-blue w-32 text-center" placeholder="type here..."> .</p>
+                    <div class="feedback hidden mt-2 p-2 rounded text-sm font-medium"></div>
+                    <div class="hidden data-storage" data-correct="tomorrow" data-explanation="Future plan marker 'tomorrow'."></div>
+                </div>
+                <div class="p-4 bg-slate-700/30 rounded-lg border border-slate-700 q-block">
+                    <p class="mb-2 text-lg">3. My parents are <input type="text" class="input-blue w-32 text-center" placeholder="type here..."> telling us what to do.</p>
+                    <div class="feedback hidden mt-2 p-2 rounded text-sm font-medium"></div>
+                    <div class="hidden data-storage" data-correct="always" data-explanation="Present continuous + always = annoying repeated action."></div>
+                </div>
+                <div class="p-4 bg-slate-700/30 rounded-lg border border-slate-700 q-block">
+                    <p class="mb-2 text-lg">4. <input type="text" class="input-blue w-32 text-center" placeholder="type here..."> they were working, a fire broke out.</p>
+                    <div class="feedback hidden mt-2 p-2 rounded text-sm font-medium"></div>
+                    <div class="hidden data-storage" data-correct="While" data-explanation="'While' is used for an ongoing action interrupted by another."></div>
+                </div>
+                <div class="p-4 bg-slate-700/30 rounded-lg border border-slate-700 q-block">
+                    <p class="mb-2 text-lg">5. They stopped building the shopping mall <input type="text" class="input-blue w-32 text-center" placeholder="type here..."> they found the frogs.</p>
+                    <div class="feedback hidden mt-2 p-2 rounded text-sm font-medium"></div>
+                    <div class="hidden data-storage" data-correct="when" data-explanation="'when' introduces the specific moment an event happened."></div>
+                </div>
+            </div>
+
+            <div class="mt-8 flex justify-between border-t border-slate-700 pt-6">
+                <button onclick="prevSection(7)" class="bg-slate-700 hover:bg-slate-600 text-white font-bold py-2 px-6 rounded transition-colors"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                <div class="flex gap-4">
+                    <button onclick="checkAnswers(8)" class="check-btn bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2 px-6 rounded transition-colors shadow-lg shadow-emerald-600/20"><i class="fa-solid fa-check-double"></i> Check Answers</button>
+                    <button onclick="nextSection(9)" class="bg-sky-500 hover:bg-sky-600 text-white font-bold py-2 px-6 rounded transition-colors shadow-lg shadow-sky-500/20">Next <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Activity 9 -->
+        <section id="section-9" class="hidden-section bg-slate-800 p-6 md:p-8 rounded-xl border border-slate-700 shadow-lg mb-8 fade-in" data-max-score="5">
+            <div class="flex justify-between items-center mb-6 border-b border-slate-700 pb-4">
+                <h3 class="text-2xl font-semibold text-sky-300">Activity 9: Grammar Part 2</h3>
+                <span class="bg-slate-700 text-sky-300 px-3 py-1 rounded text-sm font-bold score-display">Score: 0 / 5</span>
+            </div>
+
+            <!-- Translation Tool -->
+            <div class="bg-slate-900 p-4 rounded-lg border border-sky-500/50 mb-6 flex flex-col md:flex-row items-center gap-4">
+                <div class="flex-grow w-full">
+                    <label class="text-xs text-sky-400 font-bold uppercase mb-1 block">Translation Tool</label>
+                    <input type="text" id="transInput9" class="input-blue w-full" placeholder="Type a word to translate...">
+                </div>
+                <button onclick="translateText('transInput9', 'transResult9')" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-2 px-6 rounded transition-colors whitespace-nowrap mt-4 md:mt-5">
+                    <i class="fa-solid fa-language"></i> Translate
+                </button>
+                <div id="transResult9" class="w-full md:w-1/3 bg-slate-800 border-2 border-dashed border-slate-600 rounded p-2 text-center text-emerald-400 min-h-[44px] flex items-center justify-center mt-4 md:mt-5 font-medium">
+                    Result will appear here
+                </div>
+            </div>
+
+            <p class="text-slate-300 mb-4 text-lg">Select the correct options.</p>
+
+            <div class="space-y-4 questions-container" data-activity="9">
+                <div class="p-4 bg-slate-700/30 rounded-lg border border-slate-700 q-block">
+                    <p class="mb-3 text-lg font-medium">1. When my parents were at school they <span class="text-sky-400">_____</span> like each other.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <label class="radio-container"><input type="radio" name="a9q1" value="didn’t use to" class="hidden"> didn’t use to</label>
+                        <label class="radio-container"><input type="radio" name="a9q1" value="would" class="hidden"> would</label>
+                    </div>
+                    <div class="feedback hidden mt-3 p-3 rounded text-sm font-medium"></div>
+                    <div class="hidden data-storage" data-correct="didn’t use to" data-explanation="'didn't use to' is correct for past states. 'would' is only for past repeated actions, not states like 'like'."></div>
+                </div>
+                <div class="p-4 bg-slate-700/30 rounded-lg border border-slate-700 q-block">
+                    <p class="mb-3 text-lg font-medium">2. They <span class="text-sky-400">_____</span> abroad.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <label class="radio-container"><input type="radio" name="a9q2" value="have never been" class="hidden"> have never been</label>
+                        <label class="radio-container"><input type="radio" name="a9q2" value="didn’t go" class="hidden"> didn’t go</label>
+                    </div>
+                    <div class="feedback hidden mt-3 p-3 rounded text-sm font-medium"></div>
+                    <div class="hidden data-storage" data-correct="have never been" data-explanation="Present perfect is used for life experiences without a specific time."></div>
+                </div>
+                <div class="p-4 bg-slate-700/30 rounded-lg border border-slate-700 q-block">
+                    <p class="mb-3 text-lg font-medium">3. You <span class="text-sky-400">_____</span> ask her how to say her name if you don’t know.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <label class="radio-container"><input type="radio" name="a9q3" value="ought to" class="hidden"> ought to</label>
+                        <label class="radio-container"><input type="radio" name="a9q3" value="don’t have to" class="hidden"> don’t have to</label>
+                    </div>
+                    <div class="feedback hidden mt-3 p-3 rounded text-sm font-medium"></div>
+                    <div class="hidden data-storage" data-correct="ought to" data-explanation="'ought to' means 'should' (giving advice)."></div>
+                </div>
+                <div class="p-4 bg-slate-700/30 rounded-lg border border-slate-700 q-block">
+                    <p class="mb-3 text-lg font-medium">4. <span class="text-sky-400">_____</span> I ask a question?</p>
+                    <div class="flex flex-wrap gap-4">
+                        <label class="radio-container"><input type="radio" name="a9q4" value="Must" class="hidden"> Must</label>
+                        <label class="radio-container"><input type="radio" name="a9q4" value="Can" class="hidden"> Can</label>
+                    </div>
+                    <div class="feedback hidden mt-3 p-3 rounded text-sm font-medium"></div>
+                    <div class="hidden data-storage" data-correct="Can" data-explanation="'Can' is used to ask for permission."></div>
+                </div>
+                <div class="p-4 bg-slate-700/30 rounded-lg border border-slate-700 q-block">
+                    <p class="mb-3 text-lg font-medium">5. <span class="text-sky-400">_____</span> tell him you called if I see him.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <label class="radio-container"><input type="radio" name="a9q5" value="I’ll" class="hidden"> I’ll</label>
+                        <label class="radio-container"><input type="radio" name="a9q5" value="I’d" class="hidden"> I’d</label>
+                    </div>
+                    <div class="feedback hidden mt-3 p-3 rounded text-sm font-medium"></div>
+                    <div class="hidden data-storage" data-correct="I’ll" data-explanation="First conditional: 'I will (I'll)' + 'if I see (present)'."></div>
+                </div>
+            </div>
+
+            <div class="mt-8 flex justify-between border-t border-slate-700 pt-6">
+                <button onclick="prevSection(8)" class="bg-slate-700 hover:bg-slate-600 text-white font-bold py-2 px-6 rounded transition-colors"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                <div class="flex gap-4">
+                    <button onclick="checkAnswers(9)" class="check-btn bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2 px-6 rounded transition-colors shadow-lg shadow-emerald-600/20"><i class="fa-solid fa-check-double"></i> Check Answers</button>
+                    <button onclick="nextSection(10)" class="bg-sky-500 hover:bg-sky-600 text-white font-bold py-2 px-6 rounded transition-colors shadow-lg shadow-sky-500/20">Next <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Activity 10 -->
+        <section id="section-10" class="hidden-section bg-slate-800 p-6 md:p-8 rounded-xl border border-slate-700 shadow-lg mb-8 fade-in" data-max-score="5">
+            <div class="flex justify-between items-center mb-6 border-b border-slate-700 pb-4">
+                <h3 class="text-2xl font-semibold text-sky-300">Activity 10: Grammar Part 3</h3>
+                <span class="bg-slate-700 text-sky-300 px-3 py-1 rounded text-sm font-bold score-display">Score: 0 / 5</span>
+            </div>
+
+            <!-- Translation Tool -->
+            <div class="bg-slate-900 p-4 rounded-lg border border-sky-500/50 mb-6 flex flex-col md:flex-row items-center gap-4">
+                <div class="flex-grow w-full">
+                    <label class="text-xs text-sky-400 font-bold uppercase mb-1 block">Translation Tool</label>
+                    <input type="text" id="transInput10" class="input-blue w-full" placeholder="Type a word to translate...">
+                </div>
+                <button onclick="translateText('transInput10', 'transResult10')" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-2 px-6 rounded transition-colors whitespace-nowrap mt-4 md:mt-5">
+                    <i class="fa-solid fa-language"></i> Translate
+                </button>
+                <div id="transResult10" class="w-full md:w-1/3 bg-slate-800 border-2 border-dashed border-slate-600 rounded p-2 text-center text-emerald-400 min-h-[44px] flex items-center justify-center mt-4 md:mt-5 font-medium">
+                    Result will appear here
+                </div>
+            </div>
+
+            <p class="text-slate-300 mb-4 text-lg">Choose the correct option: a, b or c.</p>
+
+            <div class="space-y-4 questions-container" data-activity="10">
+                <div class="p-4 bg-slate-700/30 rounded-lg border border-slate-700 q-block">
+                    <p class="mb-3 text-lg font-medium">1. I <span class="text-sky-400">_____</span> wear a uniform at my school.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <label class="radio-container"><input type="radio" name="a10q1" value="a" class="hidden"> a) can’t</label>
+                        <label class="radio-container"><input type="radio" name="a10q1" value="b" class="hidden"> b) mustn’t</label>
+                        <label class="radio-container"><input type="radio" name="a10q1" value="c" class="hidden"> c) don’t have to</label>
+                    </div>
+                    <div class="feedback hidden mt-3 p-3 rounded text-sm font-medium"></div>
+                    <div class="hidden data-storage" data-correct="c" data-explanation="Expressing lack of obligation ('don't have to')."></div>
+                </div>
+                <div class="p-4 bg-slate-700/30 rounded-lg border border-slate-700 q-block">
+                    <p class="mb-3 text-lg font-medium">2. My grandpa <span class="text-sky-400">_____</span> walk two kilometers to school when he was a child.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <label class="radio-container"><input type="radio" name="a10q2" value="a" class="hidden"> a) used</label>
+                        <label class="radio-container"><input type="radio" name="a10q2" value="b" class="hidden"> b) would</label>
+                        <label class="radio-container"><input type="radio" name="a10q2" value="c" class="hidden"> c) use to</label>
+                    </div>
+                    <div class="feedback hidden mt-3 p-3 rounded text-sm font-medium"></div>
+                    <div class="hidden data-storage" data-correct="b" data-explanation="'would' is used for past repeated actions. ('used to' is also possible, but option 'a' is just 'used' and 'c' is 'use to' which are grammatically incorrect here)."></div>
+                </div>
+                <div class="p-4 bg-slate-700/30 rounded-lg border border-slate-700 q-block">
+                    <p class="mb-3 text-lg font-medium">3. They are tired because they <span class="text-sky-400">_____</span> tennis all afternoon.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <label class="radio-container"><input type="radio" name="a10q3" value="a" class="hidden"> a) have played</label>
+                        <label class="radio-container"><input type="radio" name="a10q3" value="b" class="hidden"> b) have been playing</label>
+                        <label class="radio-container"><input type="radio" name="a10q3" value="c" class="hidden"> c) played</label>
+                    </div>
+                    <div class="feedback hidden mt-3 p-3 rounded text-sm font-medium"></div>
+                    <div class="hidden data-storage" data-correct="b" data-explanation="Present perfect continuous focuses on the activity causing a present result (being tired)."></div>
+                </div>
+                <div class="p-4 bg-slate-700/30 rounded-lg border border-slate-700 q-block">
+                    <p class="mb-3 text-lg font-medium">4. Parents <span class="text-sky-400">_____</span> give their child the name of a cartoon character.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <label class="radio-container"><input type="radio" name="a10q4" value="a" class="hidden"> a) shouldn’t</label>
+                        <label class="radio-container"><input type="radio" name="a10q4" value="b" class="hidden"> b) ought to</label>
+                        <label class="radio-container"><input type="radio" name="a10q4" value="c" class="hidden"> c) mustn’t</label>
+                    </div>
+                    <div class="feedback hidden mt-3 p-3 rounded text-sm font-medium"></div>
+                    <div class="hidden data-storage" data-correct="a" data-explanation="'shouldn't' is used to give strong advice."></div>
+                </div>
+                <div class="p-4 bg-slate-700/30 rounded-lg border border-slate-700 q-block">
+                    <p class="mb-3 text-lg font-medium">5. I <span class="text-sky-400">_____</span> my teacher would give us less homework!</p>
+                    <div class="flex flex-wrap gap-4">
+                        <label class="radio-container"><input type="radio" name="a10q5" value="a" class="hidden"> a) only</label>
+                        <label class="radio-container"><input type="radio" name="a10q5" value="b" class="hidden"> b) would</label>
+                        <label class="radio-container"><input type="radio" name="a10q5" value="c" class="hidden"> c) wish</label>
+                    </div>
+                    <div class="feedback hidden mt-3 p-3 rounded text-sm font-medium"></div>
+                    <div class="hidden data-storage" data-correct="c" data-explanation="'I wish...' expresses a desire for a situation to be different."></div>
+                </div>
+            </div>
+
+            <div class="mt-8 flex justify-between border-t border-slate-700 pt-6">
+                <button onclick="prevSection(9)" class="bg-slate-700 hover:bg-slate-600 text-white font-bold py-2 px-6 rounded transition-colors"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                <div class="flex flex-wrap justify-end gap-4">
+                    <button onclick="checkAnswers(10)" class="check-btn bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2 px-6 rounded transition-colors shadow-lg shadow-emerald-600/20"><i class="fa-solid fa-check-double"></i> Check Answers</button>
+                    <button onclick="checkAllActivitiesBeforeSubmit()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-2 px-6 rounded transition-colors shadow-lg shadow-indigo-600/20"><i class="fa-solid fa-tasks"></i> Check All Activities</button>
+                    <!-- Instead of Next, this is SUBMIT -->
+                    <button onclick="submitExam()" class="bg-pink-600 hover:bg-pink-500 text-white font-bold py-2 px-8 rounded transition-colors shadow-lg shadow-pink-600/20"><i class="fa-solid fa-flag-checkered"></i> Submit Exam</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="section-11" class="hidden-section bg-slate-800 p-6 md:p-8 rounded-xl border border-slate-700 shadow-lg mb-8 fade-in">
+            <div class="text-center mb-8 border-b border-slate-700 pb-6">
+                <h3 class="text-3xl font-bold text-sky-400 mb-2">Exam Results</h3>
+                <p class="text-slate-300 text-lg">Here is your comprehensive performance overview.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <!-- Summary Card -->
+                <div class="bg-slate-900 rounded-xl p-6 border border-slate-700 flex flex-col items-center justify-center shadow-inner">
+                    <h4 class="text-xl text-slate-400 mb-2 font-medium">Overall Score</h4>
+                    <div class="text-6xl font-bold text-white mb-2" id="totalScoreDisplay">0 / 60</div>
+                    <div class="text-2xl text-sky-400 font-semibold" id="percentageDisplay">0%</div>
+                </div>
+
+                <!-- Chart Container -->
+                <div class="bg-slate-900 rounded-xl p-4 border border-slate-700 shadow-inner w-full h-64 relative">
+                    <canvas id="resultsChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Recommendations -->
+            <div class="bg-slate-900 rounded-xl p-6 border border-slate-700 mb-8">
+                <h4 class="text-xl font-bold text-sky-300 mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-lightbulb text-yellow-400"></i> Personalized Recommendations
+                </h4>
+                <ul id="recommendationsList" class="space-y-3">
+                    <!-- Populated by JS -->
+                </ul>
+            </div>
+
+            <div class="flex flex-col md:flex-row flex-wrap justify-center gap-6 mt-8">
+                <button onclick="checkAnswersAll()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 px-8 rounded-lg transition-colors shadow-lg shadow-emerald-600/20 text-lg flex items-center gap-2">
+                    <i class="fa-solid fa-list-check"></i> Reveal All Checked Activities
+                </button>
+                <button onclick="nextSection(1)" class="bg-amber-500 hover:bg-amber-600 text-white font-bold py-3 px-8 rounded-lg transition-colors shadow-lg shadow-amber-500/20 text-lg flex items-center gap-2">
+                    <i class="fa-solid fa-magnifying-glass"></i> Review Activities
+                </button>
+                <button onclick="downloadPDF()" class="bg-sky-500 hover:bg-sky-600 text-white font-bold py-3 px-8 rounded-lg transition-colors shadow-lg shadow-sky-500/20 text-lg flex items-center gap-2">
+                    <i class="fa-solid fa-file-pdf"></i> Download PDF Report
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Custom Modal replacement for alert()
+        function showMessage(text) {
+            document.getElementById('messageModalText').innerText = text;
+            document.getElementById('messageModal').classList.remove('hidden');
+        }
+
+        // State tracking
+        let currentSection = 0;
+        const totalSections = 11;
+        let scores = Array(11).fill(0);
+        let maxScores = [0, 7, 8, 7, 8, 5, 5, 5, 5, 5, 5]; // Max scores for act 1-10
+        let isChecked = Array(11).fill(false);
+
+        // UI Interactions
+        function toggleTranscript(id) {
+            const el = document.getElementById(id);
+            if (el.classList.contains('hidden')) {
+                el.classList.remove('hidden');
+            } else {
+                el.classList.add('hidden');
+            }
+        }
+
+        // Handle Radio Button Highlighting natively
+        document.querySelectorAll('input[type="radio"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                const name = this.name;
+                document.querySelectorAll(`input[name="${name}"]`).forEach(r => {
+                    r.parentElement.classList.remove('bg-sky-600', 'text-white', 'border-sky-400');
+                    r.parentElement.classList.add('bg-[#1e293b]');
+                });
+                if(this.checked) {
+                    this.parentElement.classList.remove('bg-[#1e293b]');
+                    this.parentElement.classList.add('bg-sky-600', 'text-white', 'border-sky-400');
+                }
+            });
+        });
+
+        // Navigation
+        function updateProgressBar(section) {
+            const pct = (section / totalSections) * 100;
+            document.getElementById('progressBar').style.width = pct + '%';
+            if(section === 0) {
+                document.getElementById('progressText').innerText = 'Start';
+            } else if (section === 11) {
+                document.getElementById('progressText').innerText = 'Results';
+            } else {
+                document.getElementById('progressText').innerText = `${section} of 10`;
+            }
+        }
+
+        function nextSection(num) {
+            if (num === 1) {
+                const name = document.getElementById('studentName').value.trim();
+                const date = document.getElementById('examDate').value.trim();
+                if(!name || !date) {
+                    showMessage("Please enter your name and date before starting.");
+                    return;
+                }
+            }
+            document.querySelectorAll('section').forEach(s => s.classList.add('hidden-section'));
+            document.getElementById(`section-${num}`).classList.remove('hidden-section');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            currentSection = num;
+            updateProgressBar(num);
+        }
+
+        function prevSection(num) {
+            document.querySelectorAll('section').forEach(s => s.classList.add('hidden-section'));
+            document.getElementById(`section-${num}`).classList.remove('hidden-section');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            currentSection = num;
+            updateProgressBar(num);
+        }
+
+        // Translation API
+        async function translateText(inputId, outputId) {
+            const text = document.getElementById(inputId).value.trim();
+            const outputEl = document.getElementById(outputId);
+            
+            if(!text) {
+                outputEl.innerText = "Please type a word.";
+                outputEl.classList.add("text-yellow-400");
+                return;
+            }
+
+            outputEl.innerText = "Translating...";
+            outputEl.classList.remove("text-yellow-400", "text-red-400");
+            outputEl.classList.add("text-emerald-400");
+
+            try {
+                // Using Google Translate public endpoint via fetch (highly reliable for single words without auth)
+                const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=es&dt=t&q=${encodeURIComponent(text)}`;
+                const response = await fetch(url);
+                const data = await response.json();
+                
+                if (data && data[0] && data[0][0] && data[0][0][0]) {
+                    outputEl.innerText = data[0][0][0];
+                } else {
+                    throw new Error("Translation not found.");
+                }
+            } catch (err) {
+                console.error(err);
+                outputEl.innerText = "Error translating. Try again.";
+                outputEl.classList.remove("text-emerald-400");
+                outputEl.classList.add("text-red-400");
+            }
+        }
+
+        // Answer Checking Logic
+        function checkAnswers(activityNum) {
+            if (isChecked[activityNum]) return; // prevent double checking
+
+            const container = document.querySelector(`.questions-container[data-activity="${activityNum}"]`);
+            if (!container) return;
+
+            const blocks = container.querySelectorAll('.q-block');
+            let score = 0;
+
+            blocks.forEach(block => {
+                const storage = block.querySelector('.data-storage');
+                const feedback = block.querySelector('.feedback');
+                const correctAnswer = storage.getAttribute('data-correct').toLowerCase().trim();
+                const explanation = storage.getAttribute('data-explanation');
+
+                let userAnswer = "";
+                let inputElement = null;
+
+                // Determine input type
+                const textInput = block.querySelector('input[type="text"]');
+                const select = block.querySelector('select');
+                const radios = block.querySelectorAll('input[type="radio"]');
+
+                if (textInput) {
+                    userAnswer = textInput.value.toLowerCase().trim();
+                    inputElement = textInput;
+                    textInput.disabled = true;
+                } else if (select) {
+                    userAnswer = select.value.toLowerCase().trim();
+                    inputElement = select;
+                    select.disabled = true;
+                } else if (radios.length > 0) {
+                    radios.forEach(r => {
+                        r.disabled = true;
+                        r.parentElement.classList.add('cursor-not-allowed', 'opacity-70');
+                        if (r.checked) {
+                            userAnswer = r.value.toLowerCase().trim();
+                            inputElement = r;
+                        }
+                    });
+                }
+
+                feedback.classList.remove('hidden');
+
+                if (userAnswer === correctAnswer) {
+                    score++;
+                    feedback.classList.add('bg-emerald-900/50', 'text-emerald-400', 'border', 'border-emerald-700');
+                    feedback.innerHTML = `<i class="fa-solid fa-circle-check mr-2"></i> Correct!`;
+                    if (inputElement && inputElement.tagName !== 'INPUT' || (inputElement && inputElement.type === 'text')) {
+                        inputElement.classList.remove('border-blue-500', 'border-[#0ea5e9]');
+                        inputElement.classList.add('border-emerald-500');
+                    }
+                } else {
+                    feedback.classList.add('bg-red-900/50', 'text-red-400', 'border', 'border-red-700');
+                    let displayUser = userAnswer || "No answer provided";
+                    feedback.innerHTML = `<i class="fa-solid fa-circle-xmark mr-2"></i> Incorrect. <br><span class="text-slate-300 mt-1 block">Your answer: <em>${displayUser}</em> | Correct answer: <strong>${storage.getAttribute('data-correct')}</strong></span><span class="block mt-2 text-xs opacity-80">${explanation}</span>`;
+                    if (inputElement && inputElement.tagName !== 'INPUT' || (inputElement && inputElement.type === 'text')) {
+                        inputElement.classList.remove('border-blue-500', 'border-[#0ea5e9]');
+                        inputElement.classList.add('border-red-500');
+                    }
+                }
+            });
+
+            scores[activityNum] = score;
+            isChecked[activityNum] = true;
+
+            const scoreDisplay = document.querySelector(`#section-${activityNum} .score-display`);
+            scoreDisplay.innerText = `Score: ${score} / ${maxScores[activityNum]}`;
+            scoreDisplay.classList.remove('bg-slate-700');
+            scoreDisplay.classList.add('bg-sky-600', 'text-white');
+
+            const checkBtn = document.querySelector(`#section-${activityNum} .check-btn`);
+            if(checkBtn) {
+                checkBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                checkBtn.innerText = "Checked";
+            }
+        }
+
+        function checkAnswersAll() {
+            // Functionality triggered from results page to grade any un-graded sections behind the scenes
+            for (let i = 1; i <= 10; i++) {
+                if (!isChecked[i]) {
+                    checkAnswers(i);
+                }
+            }
+            showMessage("All activities have been graded and revealed.");
+        }
+
+        function checkAllActivitiesBeforeSubmit() {
+            for (let i = 1; i <= 10; i++) {
+                if (!isChecked[i]) {
+                    checkAnswers(i);
+                }
+            }
+            showMessage("All activities have been checked. You can scroll back to review them or submit the exam.");
+        }
+
+        // Final Submission
+        function submitExam() {
+            // Grade any skipped ones silently
+            for(let i=1; i<=10; i++) {
+                if(!isChecked[i]) checkAnswers(i);
+            }
+            
+            generateResults();
+            nextSection(11);
+        }
+
+        function generateResults() {
+            let total = 0;
+            let maxTotal = 0;
+            let actsScores = [];
+
+            for(let i=1; i<=10; i++) {
+                total += scores[i];
+                maxTotal += maxScores[i];
+                actsScores.push(scores[i]);
+            }
+
+            const pct = Math.round((total / maxTotal) * 100);
+            document.getElementById('totalScoreDisplay').innerText = `${total} / ${maxTotal}`;
+            document.getElementById('percentageDisplay').innerText = `${pct}%`;
+
+            // Setup Recommendations
+            generateRecommendations(pct);
+
+            // Chart
+            const ctx = document.getElementById('resultsChart').getContext('2d');
+            
+            // Destroy existing chart if user resubmits
+            if(window.myChart) window.myChart.destroy();
+
+            window.myChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Act 1', 'Act 2', 'Act 3', 'Act 4', 'Act 5', 'Act 6', 'Act 7', 'Act 8', 'Act 9', 'Act 10'],
+                    datasets: [{
+                        label: 'Score per Activity',
+                        data: actsScores,
+                        backgroundColor: '#0ea5e9',
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 8,
+                            grid: { color: '#334155' },
+                            ticks: { color: '#94a3b8', stepSize: 1 }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: '#94a3b8' }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+        }
+
+        function generateRecommendations(pct) {
+            const list = document.getElementById('recommendationsList');
+            list.innerHTML = "";
+            const pool = [];
+
+            // Targeted recommendations based on weak areas
+            if (scores[1] + scores[2] < 12) {
+                pool.push("Review listening strategies: Focus on keywords rather than trying to understand every single word.");
+                pool.push("Listen to English podcasts or watch shows with English subtitles to improve comprehension speed.");
+            }
+            if (scores[3] + scores[4] < 12) {
+                pool.push("Practice skimming texts for general meaning before reading carefully for details.");
+                pool.push("When answering True/False questions, ensure the text explicitly supports the whole statement.");
+            }
+            if (scores[5] + scores[6] + scores[7] < 12) {
+                pool.push("Create flashcards for new vocabulary words and phrases, focusing on collocations (words that go together).");
+                pool.push("Review multi-word verbs like 'take up', 'own up', and 'settle down' as they frequently appear.");
+            }
+            if (scores[8] + scores[9] + scores[10] < 12) {
+                pool.push("Review past habits grammar structures: distinguish clearly between 'used to' and 'would'.");
+                pool.push("Practice the difference between present perfect (experiences) and past simple (finished time).");
+            }
+
+            const generalRecs = [
+                "Try to think in English for 5 minutes a day during routine tasks.",
+                "Join an online language exchange community to practice typing/speaking.",
+                "Change the language on your phone and social media apps to English.",
+                "Read out loud to improve both your pronunciation and your confidence.",
+                "Review the explanations provided in this exam for any questions you missed."
+            ];
+
+            while(pool.length < 8 && generalRecs.length > 0) {
+                pool.push(generalRecs.pop());
+            }
+
+            pool.sort(() => 0.5 - Math.random());
+            
+            for(let i=0; i<8; i++) {
+                if(pool[i]) {
+                    const li = document.createElement('li');
+                    li.className = "flex items-start gap-3 bg-slate-800/50 p-3 rounded border border-slate-700/50";
+                    li.innerHTML = `<i class="fa-solid fa-check text-sky-400 mt-1"></i> <span class="text-slate-300">${pool[i]}</span>`;
+                    list.appendChild(li);
+                }
+            }
+        }
+
+        function downloadPDF() {
+            const btn = document.querySelector('button[onclick="downloadPDF()"]');
+            const originalBtnHtml = btn.innerHTML;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-2"></i> Generating PDF...`;
+            
+            const name = document.getElementById('studentName').value || "Student";
+            const date = document.getElementById('examDate').value || new Date().toLocaleDateString();
+            const pct = document.getElementById('percentageDisplay').innerText;
+            const tot = document.getElementById('totalScoreDisplay').innerText;
+
+            // Build pure HTML string for the PDF to ensure it renders from the very top perfectly
+            let htmlStr = `
+                <div style="padding: 20px; background: white; color: black; font-family: 'Helvetica', sans-serif;">
+                    <h1 style="text-align:center; color:#0ea5e9; margin-top: 0; padding-top: 0;">Mr. Rocha’s English Class</h1>
+                    <h2 style="text-align:center; color:#334155;">Supplementary Exam B - Results Report</h2>
+                    <hr style="border: 1px solid #cbd5e1; margin: 15px 0;">
+                    <table style="width: 100%; margin-bottom: 20px;">
+                        <tr>
+                            <td style="font-size: 14px;"><strong>Student Name:</strong> ${name}</td>
+                            <td style="font-size: 14px; text-align: right;"><strong>Date:</strong> ${date}</td>
+                        </tr>
+                    </table>
+                    
+                    <div style="background: #f8fafc; padding: 15px; border: 1px solid #e2e8f0; border-radius: 8px; text-align: center; margin-bottom: 20px;">
+                        <h3 style="margin: 0; color: #334155;">Overall Score</h3>
+                        <p style="font-size: 24px; font-weight: bold; margin: 10px 0; color: #0ea5e9;">${tot} (${pct})</p>
+                    </div>
+
+                    <h3 style="color: #334155; border-bottom: 2px solid #0ea5e9; padding-bottom: 5px;">Activity Breakdown</h3>
+                    <table style="width:100%; border-collapse: collapse; margin-bottom: 30px; font-size: 13px;">
+                        <tr style="background: #f1f5f9;">
+                            <th style="border:1px solid #cbd5e1; padding:8px; text-align:left;">Activity</th>
+                            <th style="border:1px solid #cbd5e1; padding:8px; text-align:center;">Score</th>
+                        </tr>
+            `;
+
+            for(let i=1; i<=10; i++) {
+                htmlStr += `<tr>
+                    <td style="border:1px solid #cbd5e1; padding:8px;">Activity ${i}</td>
+                    <td style="border:1px solid #cbd5e1; padding:8px; text-align:center;">${scores[i]} / ${maxScores[i]}</td>
+                </tr>`;
+            }
+
+            htmlStr += `</table>`;
+            
+            // Add Chart
+            const canvas = document.getElementById('resultsChart');
+            if (canvas) {
+                const imgData = canvas.toDataURL('image/png');
+                htmlStr += `<div style="text-align:center; margin-bottom: 30px;"><img src="${imgData}" style="max-width:90%; height:auto;"></div>`;
+            }
+
+            // Add Recommendations
+            htmlStr += `<h3 style="color: #334155; border-bottom: 2px solid #0ea5e9; padding-bottom: 5px;">Personalized Recommendations</h3><ul style="font-size: 13px; line-height: 1.5; margin-bottom: 30px; padding-left: 20px;">`;
+            document.querySelectorAll('#recommendationsList li span').forEach(span => {
+                htmlStr += `<li style="margin-bottom:8px;">${span.innerText}</li>`;
+            });
+            htmlStr += `</ul>`;
+
+            // Add Detailed Question Breakdown (Refined for better readability)
+            htmlStr += `<h3 style="color: #334155; border-bottom: 2px solid #0ea5e9; padding-bottom: 5px; page-break-before: always;">Detailed Answers</h3>`;
+
+            for(let i=1; i<=10; i++) {
+                const activitySection = document.getElementById(`section-${i}`);
+                let titleText = `Activity ${i}`;
+                let instructionText = "";
+                
+                if (activitySection) {
+                    const h3 = activitySection.querySelector('h3');
+                    if (h3) titleText = h3.innerText;
+                    
+                    const p = activitySection.querySelector('p.text-slate-300');
+                    if (p) instructionText = p.innerText;
+                }
+
+                htmlStr += `<div style="margin-top:20px; margin-bottom: 15px; page-break-inside: avoid;">`;
+                htmlStr += `<h4 style="margin:0; color:#0ea5e9; background: #f8fafc; padding: 8px; border: 1px solid #e2e8f0; border-radius: 4px;">${titleText}</h4>`;
+                
+                if (instructionText) {
+                    htmlStr += `<p style="font-size: 13px; font-style: italic; color: #64748b; margin-top: 8px; margin-bottom: 12px; padding: 0 5px;">${instructionText}</p>`;
+                }
+
+                htmlStr += `<table style="width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 10px;">`;
+                
+                const container = document.querySelector(`.questions-container[data-activity="${i}"]`);
+                
+                if(container) {
+                    const qBlocks = container.querySelectorAll('.q-block');
+                    qBlocks.forEach((block, index) => {
+                        let userAns = "Not answered";
+                        let isCorrect = false;
+                        let correctAns = "";
+                        
+                        const checkedRadio = block.querySelector('input[type="radio"]:checked');
+                        if (checkedRadio) userAns = checkedRadio.value;
+                        
+                        const select = block.querySelector('select');
+                        if (select && select.value) userAns = select.value;
+                        
+                        const textInp = block.querySelector('input[type="text"]');
+                        if (textInp && textInp.value) userAns = textInp.value;
+                        
+                        const storage = block.querySelector('.data-storage');
+                        if(storage) {
+                            correctAns = storage.getAttribute('data-correct');
+                            if(userAns.toLowerCase().trim() === correctAns.toLowerCase().trim()) {
+                                isCorrect = true;
+                            }
+                        }
+
+                        // Clean text for PDF
+                        let clone = block.cloneNode(true);
+                        clone.querySelectorAll('select, input[type="text"]').forEach(el => {
+                            const blank = document.createTextNode(' _____ ');
+                            el.parentNode.replaceChild(blank, el);
+                        });
+                        clone.querySelectorAll('.feedback, .data-storage, .flex-wrap, .flex-col, .gap-4, .radio-container').forEach(el => el.remove());
+                        
+                        let qText = clone.innerText.trim().replace(/\s+/g, ' ');
+                        
+                        let color = isCorrect ? '#10b981' : '#ef4444';
+                        let icon = isCorrect ? '✓' : '✗';
+                        if(userAns === 'Not answered') {
+                            color = '#f59e0b';
+                            icon = '−';
+                        }
+
+                        htmlStr += `
+                        <tr style="border-bottom: 1px solid #e2e8f0;">
+                            <td style="padding: 10px 5px; width: 60%; vertical-align: top;">
+                                <strong style="color: #334155;">${qText || ('Question ' + (index+1))}</strong>
+                            </td>
+                            <td style="padding: 10px 5px; width: 40%; vertical-align: top;">
+                                <div style="margin-bottom: 4px;">
+                                    <span style="color: ${color}; font-weight: bold; font-size: 14px;">${icon} Your Answer: ${userAns}</span>
+                                </div>
+                                ${!isCorrect && correctAns ? `<div style="color: #64748b; font-size: 12px;">Correct Answer: <strong style="color: #10b981;">${correctAns}</strong></div>` : ''}
+                            </td>
+                        </tr>`;
+                    });
+                }
+                htmlStr += `</table></div>`;
+            }
+            
+            htmlStr += `</div>`;
+
+            const opt = {
+                margin:       [0.5, 0.5, 0.5, 0.5],
+                filename:     `Exam_Results_${name.replace(/\s+/g, '_')}.pdf`,
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2, useCORS: true, letterRendering: true, scrollY: 0 },
+                jsPDF:        { unit: 'in', format: 'letter', orientation: 'portrait' }
+            };
+
+            html2pdf().set(opt).from(htmlStr).save().then(() => {
+                btn.innerHTML = originalBtnHtml;
+            }).catch(err => {
+                console.error("PDF generation error:", err);
+                btn.innerHTML = originalBtnHtml;
+                showMessage("An error occurred while generating the PDF. Please try again.");
+            });
+        }
+    </script>
+</body>
+</html>
